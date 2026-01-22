@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学習スタイル診断 | あなたにピッタリの勉強法を見つけよう</title>
+  <meta name="description" content="12問の質問に答えて、あなたの学習スタイルを診断！性格に合った勉強法で、もっと楽しく効率的に学習しよう。中学受験を目指す小学生向け。">
+  <meta name="keywords" content="学習診断, 勉強法, 中学受験, 小学生, 学習スタイル, 性格診断">
+
+  <!-- OGP -->
+  <meta property="og:title" content="学習スタイル診断 | あなたにピッタリの勉強法を見つけよう">
+  <meta property="og:description" content="12問の質問に答えて、あなたの学習スタイルを診断！">
+  <meta property="og:type" content="website">
+
+  <!-- ファビコン（学校の鉛筆絵文字） -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- ========== スタート画面 ========== -->
+    <div id="start-screen" class="screen active">
+      <header class="header">
+        <div class="header-overlay">
+          <h1 class="header-title">📚 学習スタイル診断</h1>
+          <p class="header-subtitle">自分の気持ちに正直に答えてね</p>
+        </div>
+      </header>
+
+      <div class="card">
+        <div class="start-content">
+          <span class="start-icon">🎒</span>
+          <p class="start-description">
+            12問の質問に答えると、<br>
+            <strong>あなたの「学習タイプ」</strong>がわかります！<br>
+            自分に合った勉強のやり方を見つけて、<br>
+            もっと楽しく勉強しよう✨
+          </p>
+
+          <div class="start-features">
+            <div class="feature-item">
+              <div class="feature-icon">⏱️</div>
+              <div class="feature-text">所要時間<br><strong>約3分</strong></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">📝</div>
+              <div class="feature-text">質問数<br><strong>12問</strong></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🎯</div>
+              <div class="feature-text">診断タイプ<br><strong>6種類</strong></div>
+            </div>
+          </div>
+
+          <button id="start-btn" class="btn btn-primary btn-large">
+            🚀 診断スタート！
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 質問画面 ========== -->
+    <div id="question-screen" class="screen">
+      <header class="header">
+        <h1 class="header-title">📚 学習スタイル診断</h1>
+        <p class="header-subtitle">自分の気持ちに正直に答えてね！</p>
+      </header>
+
+      <div class="card">
+        <div class="progress-container">
+          <div class="progress-text">
+            <span id="progress-current">質問 1</span>
+            <span id="progress-total">/ 12</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill" style="width: 8.33%"></div>
+          </div>
+        </div>
+
+        <div id="question-container">
+          <span id="question-number" class="question-number">Q1</span>
+          <p id="question-text" class="question-text">質問文がここに表示されます</p>
+
+          <div id="options-container" class="options-container">
+            <!-- 選択肢がJSで挿入される -->
+          </div>
+        </div>
+
+        <div class="question-nav">
+          <button id="prev-btn" class="btn btn-secondary" disabled>
+            ← もどる
+          </button>
+          <button id="next-btn" class="btn btn-primary" disabled>
+            次へ →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 結果画面 ========== -->
+    <div id="result-screen" class="screen">
+      <header class="header">
+        <h1 class="header-title">🎉 診断結果</h1>
+        <p class="header-subtitle">あなたの学習スタイルがわかりました！</p>
+      </header>
+
+      <div class="card" id="result-card">
+        <div class="result-header">
+          <p class="result-label">あなたの学習タイプは...</p>
+          <span id="result-icon" class="result-type-icon">🏃</span>
+          <h2 id="result-type" class="result-type">スプリンター型</h2>
+          <p id="result-description" class="result-description">
+            短い時間で集中して一気に取り組むのが得意なタイプ！
+          </p>
+        </div>
+
+        <div class="recommendation-section">
+          <h3 class="recommendation-title">💡 おすすめの勉強法</h3>
+          <ul id="recommendation-list" class="recommendation-list">
+            <!-- JSで挿入される -->
+          </ul>
+        </div>
+
+        <div class="subtype-section">
+          <p class="subtype-label">サブタイプ</p>
+          <p id="subtype-name" class="subtype-name">🔬 探究者型の傾向もあり</p>
+        </div>
+
+        <div class="share-section">
+          <p class="share-title">結果をシェアしよう！</p>
+          <div class="share-buttons">
+            <button id="share-twitter" class="share-btn share-btn-twitter">
+              𝕏 シェア
+            </button>
+            <button id="share-line" class="share-btn share-btn-line">
+              LINE
+            </button>
+            <button id="share-copy" class="share-btn share-btn-copy">
+              📋 コピー
+            </button>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="save-btn" class="btn btn-secondary">
+            💾 結果を保存
+          </button>
+          <button id="retry-btn" class="btn btn-primary">
+            🔄 もう一度診断
+          </button>
+        </div>
+      </div>
+
+      <!-- ========== フッター ========== -->
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-links">
+            <a href="terms.html" class="footer-link">利用規約</a>
+            <span class="footer-divider">|</span>
+            <a href="privacy.html" class="footer-link">プライバシーポリシー</a>
+          </div>
+          <p class="footer-copyright">© 2026 ほのペコ</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="toast">保存しました！</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
